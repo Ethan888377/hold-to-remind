@@ -4,7 +4,7 @@
 
 Hold the **left Alt** key, say in Chinese "明天下午三点开会" (meeting tomorrow at 3 pm) and let go. The reminder is saved, and a popup appears on your PC at 14:50, 10 minutes before.
 
-![Hold left Alt and speak, release to save, get a popup 10 minutes before (illustration with made-up data)](example.png)
+![Hold left Alt and speak, release to save, get a popup 10 minutes before (illustration with made-up data)](example.en.png)
 
 Speech is recognized on your own computer. Nothing is sent over the internet, and recordings are not saved.
 
