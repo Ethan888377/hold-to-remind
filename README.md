@@ -1,105 +1,103 @@
-# 松手记（hold-to-remind）
+# HoldToRemind (松手记)
 
-按住键盘左侧的 **Alt**，说“明天下午三点开会”，松开就自动保存，电脑会在 14:50 弹窗提醒你。
+[中文说明](README.zh-CN.md)
 
-Hold left Alt, say what and when in Chinese, release, and get a popup on Windows 10 minutes before.
+Hold the **left Alt** key, say in Chinese "明天下午三点开会" (meeting tomorrow at 3 pm) and let go. The reminder is saved, and a popup appears on your PC at 14:50, 10 minutes before.
 
-![按住左侧 Alt 说话，松开自动保存，提前 10 分钟弹窗（界面示意图，虚构数据）](example.png)
+![Hold left Alt and speak, release to save, get a popup 10 minutes before (illustration with made-up data)](example.png)
 
-语音识别在本机完成，不联网，录音不保存、不上传。
+Speech is recognized on your own computer. Nothing is sent over the internet, and recordings are not saved.
 
-> 当前是 1.1 版。安装程序、按住说话、离线识别、自动保存和弹窗已在一台 Windows 电脑上试过；不同的麦克风、口音和其他电脑还没有测过。人名和专有名词可能听错，遇到问题欢迎在 Issues 里反馈。
+> **It understands spoken Chinese only**, and the app itself is in Chinese. The installer is in Chinese and English.
 
-## 安装
+> This is version 1.1. The installer, hold-to-talk, offline recognition, automatic saving and popups have been tried on one Windows PC. Other computers, microphones and accents have not been tested yet. Names and special terms may be misheard. Please report problems in Issues.
 
-1. 打开[下载页面](https://github.com/Ethan888377/hold-to-remind/releases/latest)，在 Assets 下面点 **HoldToRemind-Setup.exe**（约 160 MB，已包含语音模型）
-2. 双击下载好的文件，点“安装”
-3. 看到“安装完成”后，按住键盘左侧的 Alt 说一句试试
+## Install
 
-To install: download **HoldToRemind-Setup.exe** from [Releases](https://github.com/Ethan888377/hold-to-remind/releases/latest), double-click it and click Install. It understands spoken Chinese only.
+1. Open the [download page](https://github.com/Ethan888377/hold-to-remind/releases/latest) and click **HoldToRemind-Setup.exe** under Assets (about 160 MB, speech model included)
+2. Double-click the downloaded file and click Install
+3. When it says Installed, hold left Alt and try a sentence in Chinese
 
-安装在 `%LOCALAPPDATA%\hold-to-remind`，只对当前用户有效，并会开机自动启动。更新时直接运行新版安装程序，已保存的提醒会保留。
+It is installed in `%LOCALAPPDATA%\hold-to-remind` for the current user only, and starts with Windows. To update, run the new installer. Your saved reminders are kept.
 
-卸载：Windows 设置 > 应用，找到“松手记 HoldToRemind”，点“卸载”。
+To uninstall: Windows Settings > Apps, find "松手记 HoldToRemind" and click Uninstall.
 
-### Windows 弹出安全提示怎么办
+### If Windows shows a security warning
 
-安装程序没有购买数字签名，Windows 不认识它，所以可能会提示。请确认文件是从本页面下载的，再按下面处理：
+The installer has no paid digital signature, so Windows does not recognize it and may warn you. Make sure the file came from this page, then:
 
-| 提示 | 处理 |
+| Warning | What to do |
 |---|---|
-| 浏览器说“通常不会下载”或“可能有害” | 点提示旁边的“…”，选“保留” |
-| 蓝色窗口“Windows 已保护你的电脑” | 点“更多信息”，再点“仍要运行” |
-| “智能应用控制已阻止……” | 这台电脑只允许运行有签名或已知的程序，没有“仍要运行”，暂时不能安装。不建议为此关闭这项保护 |
-| 杀毒软件拦截 | 不放心可以不装，或者用下面的方法从源代码安装 |
+| The browser says the file "isn't commonly downloaded" or may be harmful | Click "…" next to the warning and choose Keep |
+| Blue window "Windows protected your PC" | Click More info, then Run anyway |
+| "Smart App Control blocked…" | This PC only runs signed or well-known apps and offers no "Run anyway", so the app can't be installed for now. Turning this protection off just for this app is not recommended |
+| Your antivirus blocks it | If you are unsure, don't install it, or install from source as described below |
 
-### 从源代码安装
+### Install from source
 
-不想运行现成的安装程序，可以让自己的电脑用源代码生成：点绿色的 **Code** 按钮 > **Download ZIP**（约 170 MB），右键 ZIP 选“全部解压缩”，再双击文件夹里的 `install.cmd`。它用的是 Windows 自带的编译器。这样安装的，双击 `uninstall.cmd` 卸载，保存的提醒会一起删除。
+If you prefer not to run a ready-made installer, your own PC can build the app from the source code: click the green **Code** button > **Download ZIP** (about 170 MB), right-click the ZIP and choose Extract All, then double-click `install.cmd` in the extracted folder. It uses the compiler that comes with Windows. An app installed this way is removed with `uninstall.cmd`, which also deletes your saved reminders.
 
-制作安装程序的脚本在 `installer` 文件夹。
+The scripts that build the installer are in the `installer` folder.
 
-## 使用
+## Use
 
-1. 按住**左侧 Alt** 半秒，看到“正在听”后说出时间和事情
-2. 松开按键就停止录音，一两秒后自动保存，并显示听到的时间和事情
-3. 听错了点“撤销”，再按住重说一遍
-4. 提前 10 分钟弹窗提醒，可以选“知道了”或“到点再提醒一次”
+1. Hold **left Alt** for half a second. When "正在听" (listening) appears, say the time and the task
+2. Release the key. Recording stops, and a second or two later the reminder is saved and shown
+3. If it misheard you, click "撤销" (undo) and say it again
+4. The popup appears 10 minutes before. Choose "知道了" (got it) or "到点再提醒一次" (remind me again at the time)
 
-短按左侧 Alt，以及 Alt+Tab、Alt+F4 等组合键，仍和原来一样；录音中按下其他键会取消录音。双击屏幕右下角的麦克风图标也可以新建提醒，能直接打字。
+A short press of left Alt and combinations such as Alt+Tab and Alt+F4 work as before. Pressing any other key while recording cancels it. You can also double-click the microphone icon at the bottom right of the screen to create a reminder, by typing if you like.
 
-可以这样说：
+Examples:
 
-| 说法 | 弹窗时间 |
-|---|---|
-| 明天下午三点开会 | 明天 14:50 |
-| 周五上午九点半交周报 | 周五 9:20 |
-| 25 号晚上八点给家里打电话 | 25 号 19:50 |
-| 两小时后去银行 | 1 小时 50 分钟后 |
-| 下午三点开会，提前半小时提醒我 | 14:30 |
-| 下午三点开会，准时提醒我 | 15:00 |
+| Say | Meaning | Popup |
+|---|---|---|
+| 明天下午三点开会 | Meeting tomorrow at 3 pm | Tomorrow 14:50 |
+| 周五上午九点半交周报 | Weekly report due Friday 9:30 am | Friday 9:20 |
+| 25 号晚上八点给家里打电话 | Call home on the 25th at 8 pm | The 25th, 19:50 |
+| 两小时后去银行 | Go to the bank in two hours | In 1 hour 50 minutes |
+| 下午三点开会，提前半小时提醒我 | Meeting at 3 pm, remind me half an hour before | 14:30 |
+| 下午三点开会，准时提醒我 | Meeting at 3 pm, remind me on time | 15:00 |
 
-- 剩余时间不到 10 分钟时，改为到点提醒
-- 只说“三点”时，取接下来最近的三点，不会取凌晨
-- 没听出几点时不会保存，可以重说或直接改字；日期有疑问时会照常保存，并用红字提示
-- 电脑关机或睡眠时错过的提醒，开机后会补弹
+- With less than 10 minutes left, the popup comes at the time itself
+- "三点" (three o'clock) alone means the next 3 o'clock, but never the one in the middle of the night
+- If no time was heard, nothing is saved, and you can say it again or correct the text. If the date is doubtful, it is saved with a note in red
+- Reminders missed while the PC was off or asleep are shown when it is back on
 
-右键屏幕右下角的麦克风图标，可以查看和删除提醒、把按住说话的键换成别的（右 Alt、右 Ctrl、CapsLock、F1 到 F12 等）、退出。
+Right-click the microphone icon to see and delete reminders, to choose another key to hold (right Alt, right Ctrl, CapsLock, F1 to F12 and others), or to exit.
 
-## 要求
+## Requirements
 
-- 64 位的 Windows 10 / 11
-- 麦克风
-- 约 270 MB 硬盘空间，另加安装程序约 160 MB（安装后可以删除）
-- 识别时占用约 350 MB 内存，5 分钟不用会自动释放
+- 64-bit Windows 10 or 11
+- A microphone
+- About 270 MB of disk space, plus about 160 MB for the installer, which you can delete afterwards
+- About 350 MB of memory while recognizing speech, released after 5 minutes without use
 
-不需要联网，不需要管理员权限，不需要安装其他软件。
+No internet connection, administrator rights or other software needed.
 
-## 听不到声音时
+## If it can't hear you
 
-- 设置 > 隐私和安全性 > 麦克风：打开“麦克风访问”和“允许桌面应用访问麦克风”
-- 设置 > 系统 > 声音 > 输入：确认选中的是正在使用的麦克风
+- Settings > Privacy & security > Microphone: turn on "Microphone access" and "Let desktop apps access your microphone"
+- Settings > System > Sound > Input: check that the microphone you are using is selected
 
-## 已知限制
+## Known limits
 
-- 只识别中文说法；人名、专有名词和很短的词可能听错，保存后请看一眼结果
-- 一次最多说 60 秒
-- 不支持重复提醒（例如“每天八点”），只会提醒一次
-- 电脑关机、睡眠或程序退出时不会弹窗
-- 正在使用以管理员身份运行的软件时，按住说话没有反应
-- 按 Alt+鼠标点击或拖动时，按住 Alt 超过半秒会触发录音；第一次点击可能不带 Alt。经常这样操作的话，请换一个键
-- 其他软件也用长按左侧 Alt 时可能冲突，请换一个键
-- 为了识别“按住”，程序会监听键盘，但只判断所选的那个键，不记录按键内容
-- 程序没有数字签名，个别杀毒软件可能会拦截
+- Chinese speech only. Names, special terms and very short words may be misheard, so take a look at the result
+- Up to 60 seconds at a time
+- No repeating reminders, such as "every day at 8"
+- No popups while the PC is off or asleep, or the app is closed
+- Hold-to-talk does not respond while you are using a program that runs as administrator
+- Holding Alt for more than half a second to Alt+click or Alt+drag starts a recording, and the first click may arrive without Alt. If you do this often, choose another key
+- It may conflict with other software that uses a long press of left Alt. Choose another key in that case
+- To notice the held key, the app listens to the keyboard. It only checks for the key you chose and does not record what you type
+- The app has no digital signature, so some antivirus software may block it
 
-提醒内容只保存在本机的 `%LOCALAPPDATA%\hold-to-remind\reminders.txt`。
+Reminders are stored only on your PC, in `%LOCALAPPDATA%\hold-to-remind\reminders.txt`.
 
-## 致谢
+## Credits
 
-语音识别使用 [SenseVoice](https://github.com/FunAudioLLM/SenseVoice) 模型（阿里巴巴 FunASR / FunAudioLLM 团队）、[sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) 和 [ONNX Runtime](https://github.com/microsoft/onnxruntime)。它们各自的许可证在 `engine/licenses`。
+Speech recognition uses the [SenseVoice](https://github.com/FunAudioLLM/SenseVoice) model (by the FunASR / FunAudioLLM team at Alibaba), [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) and [ONNX Runtime](https://github.com/microsoft/onnxruntime). Their licenses are in `engine/licenses`.
 
 ## License
 
-本项目代码：
-
-MIT
+The code of this project: MIT
