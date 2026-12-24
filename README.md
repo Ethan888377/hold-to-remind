@@ -6,9 +6,9 @@ Hold the **left Alt** key, say in Chinese "明天下午三点开会" (meeting to
 
 ![Hold left Alt and speak, release to save, get a popup 10 minutes before (illustration with made-up data)](example.en.png)
 
-| Hold and speak | Four sounds | Choose the key | Use the mouse |
-|:-:|:-:|:-:|:-:|
-| <a href="pictures/1-speak.png"><img src="pictures/1-speak.png" alt="Hold left Alt and speak, release to save, get a popup 10 minutes before" width="180"></a> | <a href="pictures/2-sounds.png"><img src="pictures/2-sounds.png" alt="Four sets of sounds" width="180"></a> | <a href="pictures/3-key.png"><img src="pictures/3-key.png" alt="Choose the key to hold" width="180"></a> | <a href="pictures/4-microphone.png"><img src="pictures/4-microphone.png" alt="Or hold the microphone button with the mouse, or type" width="180"></a> |
+| Hold and speak | Four sounds | Choose the key | Use the mouse | Undo a delete |
+|:-:|:-:|:-:|:-:|:-:|
+| <a href="pictures/1-speak.png"><img src="pictures/1-speak.png" alt="Hold left Alt and speak, release to save, get a popup 10 minutes before" width="140"></a> | <a href="pictures/2-sounds.png"><img src="pictures/2-sounds.png" alt="Four sets of sounds" width="140"></a> | <a href="pictures/3-key.png"><img src="pictures/3-key.png" alt="Choose the key to hold" width="140"></a> | <a href="pictures/4-microphone.png"><img src="pictures/4-microphone.png" alt="Or hold the microphone button with the mouse, or type" width="140"></a> | <a href="pictures/5-undo.png"><img src="pictures/5-undo.png" alt="Select all, delete, and undo in the reminder list" width="140"></a> |
 
 The pictures are illustrations with made-up data. The app is in Chinese.
 
