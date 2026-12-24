@@ -21,34 +21,17 @@ $icon = Join-Path $PSScriptRoot 'app.ico'
 $options = @(
     '/nologo', '/target:winexe', '/platform:x64', '/optimize+', '/codepage:65001', "/out:$new"
     '/reference:System.dll', '/reference:System.Drawing.dll', '/reference:System.Windows.Forms.dll'
-    "/win32icon:$icon", "/resource:$icon,app.ico", "/win32manifest:$(Join-Path $PSScriptRoot 'app.manifest')"
+    "/win32icon:$icon", "/resource:$icon,app.ico", "/resource:$(Join-Path $PSScriptRoot 'logo.png'),logo.png", "/win32manifest:$(Join-Path $PSScriptRoot 'app.manifest')"
 )
-$sources = 'Parser.cs', 'HoldKey.cs', 'Native.cs', 'Recorder.cs', 'Speech.cs', 'Listener.cs', 'App.cs' | ForEach-Object { Join-Path $PSScriptRoot $_ }
+foreach ($file in Get-ChildItem -Path (Join-Path $PSScriptRoot 'fonts\*.ttf'), (Join-Path $PSScriptRoot 'sounds\*\*.wav')) { $options += "/resource:$($file.FullName),$($file.Name)" }
+$sources = 'Parser.cs', 'HoldKey.cs', 'Native.cs', 'Recorder.cs', 'Speech.cs', 'Listener.cs', 'Fonts.cs', 'Sounds.cs', 'Glass.cs', 'Setup.cs', 'Settings.cs', 'App.cs' | ForEach-Object { Join-Path $PSScriptRoot $_ }
 & $compiler $options $sources
 if ($LASTEXITCODE -ne 0) { throw '生成程序失败，请把上面的内容发给作者' }
 
-# Replace the version that is running, if any. Up to 0.4 this program was called voice-reminder.
-$oldTarget = Join-Path $env:LOCALAPPDATA 'voice-reminder'
-$oldExe = Join-Path $oldTarget 'voice-reminder.exe'
-Get-Process -Name 'hold-to-remind', 'voice-reminder' -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe -or $_.Path -eq $oldExe } | ForEach-Object {
+# Replace the version that is running, if any
+Get-Process -Name 'hold-to-remind' -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe } | ForEach-Object {
     $_.Kill()
     $_.WaitForExit()
-}
-foreach ($folder in 'Programs', 'Startup') {
-    Remove-Item -LiteralPath (Join-Path ([Environment]::GetFolderPath($folder)) '语音提醒.lnk') -ErrorAction SilentlyContinue
-}
-if (Test-Path -LiteralPath $oldTarget) {
-    # Take over the reminders, the chosen key and the model
-    foreach ($name in 'reminders.txt', 'hold-key.txt', 'model.int8.onnx') {
-        $from = Join-Path $oldTarget $name
-        $to = Join-Path $target $name
-        if ((Test-Path -LiteralPath $from) -and -not (Test-Path -LiteralPath $to)) { Move-Item -LiteralPath $from -Destination $to }
-    }
-    foreach ($name in 'voice-reminder.exe', 'new.exe', 'model.int8.onnx', 'tokens.txt', 'sherpa-onnx-c-api.dll', 'onnxruntime.dll', 'reminders.txt.tmp', 'key.txt', 'hotkey.txt', 'error.log') {
-        Remove-Item -LiteralPath (Join-Path $oldTarget $name) -ErrorAction SilentlyContinue
-    }
-    # Only when nothing is left in it
-    if (-not (Get-ChildItem -LiteralPath $oldTarget -Force)) { Remove-Item -LiteralPath $oldTarget -ErrorAction SilentlyContinue }
 }
 foreach ($name in $engineFiles) { Copy-Item -LiteralPath (Join-Path $engine $name) -Destination $target -Force }
 $model = Join-Path $target 'model.int8.onnx'

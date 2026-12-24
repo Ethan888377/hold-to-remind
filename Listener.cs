@@ -54,16 +54,25 @@ namespace HoldToRemind
                 recording = false;
                 if (Recorder.Peak(samples) < Silence) throw new InvalidOperationException("没有听到声音，请检查麦克风");
                 string result = Speech.Recognize(samples);
-                if (result.Trim(" ,.?!，。？！".ToCharArray()) == "") throw new InvalidOperationException("没有听清，请再说一遍");
+                if (Nothing(result)) throw new InvalidOperationException("没有听清，请再说一遍");
                 text = result;
             }
             catch (InvalidOperationException e) { error = e.Message; }
             catch (Exception e)
             {
                 Program.Log(e);
-                error = e is System.IO.FileNotFoundException ? e.Message : "语音识别不能用，请重新运行 install.cmd";
+                error = e is System.IO.FileNotFoundException ? e.Message : "语音识别不能用，请重新安装松手记";
             }
             finally { recording = false; }
+        }
+
+        // The microphone may hear the starting sound of the program. With no voice after it, the model answers with a word like "The." or "我。"
+        static bool Nothing(string text)
+        {
+            string s = text.Trim(" ,.?!，。？！".ToCharArray());
+            bool chinese = false;
+            foreach (char c in s) if (c >= '\u4e00' && c <= '\u9fff' || c >= '0' && c <= '9') chinese = true;
+            return s == "" || (!chinese || s.Length <= 2) && Parser.Parse(s, DateTime.Now).Error != null;
         }
     }
 }

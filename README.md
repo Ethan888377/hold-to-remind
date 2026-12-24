@@ -10,11 +10,11 @@ Speech is recognized on your own computer. Nothing is sent over the internet, an
 
 > **It understands spoken Chinese only**, and the app itself is in Chinese. The installer is in Chinese and English.
 
-> This is version 1.1. The installer, hold-to-talk, offline recognition, automatic saving and popups have been tried on one Windows PC. Other computers, microphones and accents have not been tested yet. Names and special terms may be misheard. Please report problems in Issues.
+> This is version 2.0. It has been installed and tried on one Windows PC. Uninstalling has only been tested in a simulated Windows environment. Starting with Windows, other computers, microphones, accents and several monitors have not been tested yet. Names and special terms may be misheard. Please report problems in Issues.
 
 ## Install
 
-1. Open the [download page](https://github.com/Ethan888377/hold-to-remind/releases/latest) and click **HoldToRemind-Setup.exe** under Assets (about 160 MB, speech model included)
+1. Open the [download page](https://github.com/Ethan888377/hold-to-remind/releases/latest) and click **HoldToRemind-Setup.exe** under Assets (about 170 MB, speech model included)
 2. Double-click the downloaded file and click Install
 3. When it says Installed, hold left Alt and try a sentence in Chinese
 
@@ -46,7 +46,7 @@ The scripts that build the installer are in the `installer` folder.
 3. If it misheard you, click "撤销" (undo) and say it again
 4. The popup appears 10 minutes before. Choose "知道了" (got it) or "到点再提醒一次" (remind me again at the time)
 
-A short press of left Alt and combinations such as Alt+Tab and Alt+F4 work as before. Pressing any other key while recording cancels it. You can also double-click the microphone icon at the bottom right of the screen to create a reminder, by typing if you like.
+A short press of left Alt and combinations such as Alt+Tab and Alt+F4 work as before. Pressing any other key while recording cancels it. You can also double-click the HoldToRemind icon at the bottom right of the screen to create a reminder: type it, or hold the microphone button with the mouse while you speak and let go to save.
 
 Examples:
 
@@ -64,13 +64,20 @@ Examples:
 - If no time was heard, nothing is saved, and you can say it again or correct the text. If the date is doubtful, it is saved with a note in red
 - Reminders missed while the PC was off or asleep are shown when it is back on
 
-Right-click the microphone icon to see and delete reminders, to choose another key to hold (right Alt, right Ctrl, CapsLock, F1 to F12 and others), or to exit.
+Right-click the icon to see and delete reminders, to open the settings, or to exit.
+
+### Settings
+
+Double-click the icon and click "设置" (settings) at the bottom left of the window, or right-click the icon and choose "设置". Changes count at once.
+
+- **Sounds**: 竖琴 (harp), 木琴 (marimba), 轻点 (tap) or 涟漪 (ripple). Click one to hear and choose it. The switch turns all sounds off; popups still appear
+- **Key to hold**: left Alt, right Alt, right Ctrl, CapsLock, F1 to F12 and others
 
 ## Requirements
 
 - 64-bit Windows 10 or 11
 - A microphone
-- About 270 MB of disk space, plus about 160 MB for the installer, which you can delete afterwards
+- About 280 MB of disk space, plus about 170 MB for the installer, which you can delete afterwards
 - About 350 MB of memory while recognizing speech, released after 5 minutes without use
 
 No internet connection, administrator rights or other software needed.
@@ -98,6 +105,10 @@ Reminders are stored only on your PC, in `%LOCALAPPDATA%\hold-to-remind\reminder
 
 Speech recognition uses the [SenseVoice](https://github.com/FunAudioLLM/SenseVoice) model (by the FunASR / FunAudioLLM team at Alibaba), [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) and [ONNX Runtime](https://github.com/microsoft/onnxruntime). Their licenses are in `engine/licenses`.
 
+The letters are Songshouji Round, a reduced and renamed version of JiangChengYuanTi (江城圆体) 3.6 by LiuPeng (刘鹏), under the SIL Open Font License 1.1 (`fonts/OFL.txt`).
+
+The sounds come from several sources with their own licenses, listed in [sounds/LICENSES.md](sounds/LICENSES.md).
+
 ## License
 
-The code of this project: MIT
+The code of this project: MIT. The speech model, the font and the sounds have their own licenses, see Credits.

@@ -7,7 +7,7 @@ Get-Process -Name 'hold-to-remind' -ErrorAction SilentlyContinue | Where-Object 
 foreach ($folder in 'Programs', 'Startup') {
     Remove-Item -LiteralPath (Join-Path ([Environment]::GetFolderPath($folder)) '松手记.lnk') -ErrorAction SilentlyContinue
 }
-foreach ($name in 'hold-to-remind.exe', 'new.exe', 'model.int8.onnx', 'tokens.txt', 'sherpa-onnx-c-api.dll', 'onnxruntime.dll', 'reminders.txt', 'reminders.txt.tmp', 'hold-key.txt', 'error.log', 'LICENSE', 'uninstall.exe') {
+foreach ($name in 'hold-to-remind.exe', 'new.exe', 'model.int8.onnx', 'tokens.txt', 'sherpa-onnx-c-api.dll', 'onnxruntime.dll', 'reminders.txt', 'reminders.txt.tmp', 'hold-key.txt', 'sounds.txt', 'error.log', 'LICENSE', 'uninstall.exe') {
     Remove-Item -LiteralPath (Join-Path $target $name) -ErrorAction SilentlyContinue
 }
 # Left by the one-file installer

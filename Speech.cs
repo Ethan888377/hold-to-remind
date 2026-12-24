@@ -57,7 +57,7 @@ namespace HoldToRemind
                 if (recognizer != IntPtr.Zero) return;
                 // Relative names: the library may not open a path with Chinese letters
                 Environment.CurrentDirectory = AppDomain.CurrentDomain.BaseDirectory;
-                if (!File.Exists(Model) || !File.Exists(Tokens)) throw new FileNotFoundException("缺少语音模型，请重新运行 install.cmd");
+                if (!File.Exists(Model) || !File.Exists(Tokens)) throw new FileNotFoundException("缺少语音模型，请重新安装松手记");
                 Config c = new Config();
                 c.SampleRate = Recorder.SampleRate;
                 c.FeatureDim = 80;
@@ -74,7 +74,7 @@ namespace HoldToRemind
                     foreach (IntPtr p in new IntPtr[] { c.Tokens, c.Provider, c.SenseVoiceModel, c.SenseVoiceLanguage, c.DecodingMethod })
                         Marshal.FreeHGlobal(p);
                 }
-                if (recognizer == IntPtr.Zero) throw new InvalidOperationException("语音模型打不开，请重新运行 install.cmd");
+                if (recognizer == IntPtr.Zero) throw new InvalidOperationException("语音模型打不开，请重新安装松手记");
             }
         }
 

@@ -9,7 +9,7 @@ namespace HoldToRemind
     class Recorder : IDisposable
     {
         public const int SampleRate = 16000, MaxSeconds = 61;
-        const int BlockSamples = SampleRate / 10;
+        const int BlockSamples = SampleRate / 20;
         const uint Mapper = 0xFFFFFFFF, Done = 1;
 
         [StructLayout(LayoutKind.Sequential, Pack = 2)]

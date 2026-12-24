@@ -19,12 +19,15 @@ curl -fsSL -o "$build/net40.zip" "https://api.nuget.org/v3-flatcontainer/$packag
 unzip -q "$build/net40.zip" -d "$build/net40"
 net="$build/net40/build/.NETFramework/v4.0"
 sdk=$(dotnet --list-sdks | tail -1 | sed 's/\(.*\) \[\(.*\)\]/\2\/\1/')
+resources=()
+for file in "$source"/fonts/*.ttf "$source"/sounds/*/*.wav; do resources+=("/resource:$file,$(basename "$file")"); done
 dotnet exec "$sdk/Roslyn/bincore/csc.dll" /nologo /noconfig /nostdlib /langversion:5 /deterministic \
     /target:winexe /platform:x64 /optimize+ /codepage:65001 "/out:$build/hold-to-remind.exe" \
     "/reference:$net/mscorlib.dll" "/reference:$net/System.dll" "/reference:$net/System.Core.dll" \
     "/reference:$net/System.Drawing.dll" "/reference:$net/System.Windows.Forms.dll" \
-    "/win32icon:$source/app.ico" "/resource:$source/app.ico,app.ico" "/win32manifest:$source/app.manifest" \
-    "$source"/{Parser,HoldKey,Native,Recorder,Speech,Listener,App}.cs
+    "/win32icon:$source/app.ico" "/resource:$source/app.ico,app.ico" "/resource:$source/logo.png,logo.png" "/win32manifest:$source/app.manifest" \
+    "${resources[@]}" "$source"/{Parser,HoldKey,Native,Recorder,Speech,Listener,Fonts,Sounds,Glass,Setup,Settings,App}.cs
 
-makensis -V2 ${FAST:+-DFAST} -INPUTCHARSET UTF8 "-DVERSION=$version" "-DSOURCE=$source" "-DBUILD=$build" "-DOUT=$out" "$source/installer/setup.nsi"
+total=$(cat "$build/model.int8.onnx" "$build/hold-to-remind.exe" "$source"/engine/{tokens.txt,*.dll} | wc -c)
+makensis -V2 ${FAST:+-DFAST} -INPUTCHARSET UTF8 "-DVERSION=$version" "-DSOURCE=$source" "-DBUILD=$build" "-DTOTAL=$total" "-DOUT=$out" "$source/installer/setup.nsi"
 ls -l "$out"

@@ -11,6 +11,7 @@ namespace HoldToRemind
         public int LeadMinutes = Parser.DefaultLead;
         public string Title = "";
         public string Error;        // cannot be saved yet
+        public bool NoTime;         // because there is no time in it
         public string Warning;      // can be saved, but only after the user confirms
 
         // Less than the lead time left: remind at the time itself
@@ -127,7 +128,7 @@ namespace HoldToRemind
             if (Repeat.IsMatch(text)) r.Warning = "暂不支持重复提醒，只会提醒这一次";
 
             r.Title = MakeTitle(text, cut);
-            if (r.When == null && r.Error == null) r.Error = "没听出几点，请再说一下时间";
+            if (r.When == null && r.Error == null) { r.Error = "没听出几点，请再说一下时间"; r.NoTime = true; }
             if (r.Error == null && r.When <= now) r.Error = "这个时间已经过了：" + Describe(r.When.Value, now);
             return r;
         }
@@ -349,6 +350,8 @@ namespace HoldToRemind
                 else sb.Append(c);
             }
             string t = Regex.Replace(sb.ToString(), "(?<=[^\\x00-\\x7f]) +| +(?=[^\\x00-\\x7f])", "");
+            // Two ways in which the speech model often writes a time
+            t = Regex.Replace(t, "点,(?=[一二三1-3]刻|\\d{1,2}分(?!钟))", "点").Replace("按小时后", "半小时后");
             return Regex.Replace(t, " *: *(?=\\d)", ":").Trim();
         }
 
