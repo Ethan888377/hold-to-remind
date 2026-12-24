@@ -6,6 +6,12 @@
 
 ![按住左侧 Alt 说话，松开自动保存，提前 10 分钟弹窗（界面示意图，虚构数据）](example.png)
 
+| 按住左 Alt 说话，松开自动保存，提前 10 分钟弹窗 | 四种提示音 | 快捷键自己选 | 按住麦克风按钮说，也可以打字 |
+|---|---|---|---|
+| <a href="pictures/1-speak.png"><img src="pictures/1-speak.png" alt="按住左 Alt 说话，松开自动保存，提前 10 分钟弹窗" width="200"></a> | <a href="pictures/2-sounds.png"><img src="pictures/2-sounds.png" alt="四种提示音" width="200"></a> | <a href="pictures/3-key.png"><img src="pictures/3-key.png" alt="快捷键自己选" width="200"></a> | <a href="pictures/4-microphone.png"><img src="pictures/4-microphone.png" alt="按住麦克风按钮说，也可以打字" width="200"></a> |
+
+图片为示意图，内容为虚构示例。
+
 语音识别在本机完成，不联网，录音不保存、不上传。
 
 > 当前是 2.0 版。已在一台 Windows 电脑上安装试用；卸载只在模拟的 Windows 环境里测过；开机自动启动、其他电脑、不同的麦克风和口音、多个屏幕还没有测过。人名和专有名词可能听错，遇到问题欢迎在 Issues 里反馈。

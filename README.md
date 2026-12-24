@@ -6,6 +6,12 @@ Hold the **left Alt** key, say in Chinese "明天下午三点开会" (meeting to
 
 ![Hold left Alt and speak, release to save, get a popup 10 minutes before (illustration with made-up data)](example.en.png)
 
+| Hold left Alt and speak, release to save, get a popup 10 minutes before | Four sets of sounds | Choose the key to hold | Or hold the microphone button with the mouse, or type |
+|---|---|---|---|
+| <a href="pictures/1-speak.png"><img src="pictures/1-speak.png" alt="Hold left Alt and speak, release to save, get a popup 10 minutes before" width="200"></a> | <a href="pictures/2-sounds.png"><img src="pictures/2-sounds.png" alt="Four sets of sounds" width="200"></a> | <a href="pictures/3-key.png"><img src="pictures/3-key.png" alt="Choose the key to hold" width="200"></a> | <a href="pictures/4-microphone.png"><img src="pictures/4-microphone.png" alt="Or hold the microphone button with the mouse, or type" width="200"></a> |
+
+The pictures are illustrations with made-up data. The app is in Chinese.
+
 Speech is recognized on your own computer. Nothing is sent over the internet, and recordings are not saved.
 
 > **It understands spoken Chinese only**, and the app itself is in Chinese. The installer is in Chinese and English.
