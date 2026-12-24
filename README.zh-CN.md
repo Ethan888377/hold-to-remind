@@ -6,9 +6,9 @@
 
 ![按住左侧 Alt 说话，松开自动保存，提前 10 分钟弹窗（界面示意图，虚构数据）](example.png)
 
-| 按住左 Alt 说话，松开自动保存，提前 10 分钟弹窗 | 四种提示音 | 快捷键自己选 | 按住麦克风按钮说，也可以打字 |
-|---|---|---|---|
-| <a href="pictures/1-speak.png"><img src="pictures/1-speak.png" alt="按住左 Alt 说话，松开自动保存，提前 10 分钟弹窗" width="200"></a> | <a href="pictures/2-sounds.png"><img src="pictures/2-sounds.png" alt="四种提示音" width="200"></a> | <a href="pictures/3-key.png"><img src="pictures/3-key.png" alt="快捷键自己选" width="200"></a> | <a href="pictures/4-microphone.png"><img src="pictures/4-microphone.png" alt="按住麦克风按钮说，也可以打字" width="200"></a> |
+| 按住说，松开存 | 四种提示音 | 快捷键自己选 | 用鼠标也能说 |
+|:-:|:-:|:-:|:-:|
+| <a href="pictures/1-speak.png"><img src="pictures/1-speak.png" alt="按住左 Alt 说话，松开自动保存，提前 10 分钟弹窗" width="180"></a> | <a href="pictures/2-sounds.png"><img src="pictures/2-sounds.png" alt="四种提示音" width="180"></a> | <a href="pictures/3-key.png"><img src="pictures/3-key.png" alt="快捷键自己选" width="180"></a> | <a href="pictures/4-microphone.png"><img src="pictures/4-microphone.png" alt="按住麦克风按钮说，也可以打字" width="180"></a> |
 
 图片为示意图，内容为虚构示例。
 
