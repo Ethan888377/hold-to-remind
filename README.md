@@ -117,4 +117,8 @@ The sounds come from several sources with their own licenses, listed in [sounds/
 
 ## License
 
-The code of this project: MIT. The speech model, the font and the sounds have their own licenses, see Credits.
+Copyright (C) 2026 Ethan. The code is under the [GNU General Public License, version 3 only](LICENSE): you may use, change and share it, but if you publish a changed version, you must also publish its source code under the same license and keep the copyright notice.
+
+- **Name and logo** are not licensed with the code. A changed version needs another name and another logo, see [NOTICE.md](NOTICE.md).
+- **The speech model, the font and the sounds** have their own licenses, see Credits.
+- **V1 and V2** were published under the MIT License, which stays valid for them. The GPL applies to everything after V2.

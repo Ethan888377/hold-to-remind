@@ -34,7 +34,7 @@ VIAddVersionKey /LANG=0 "ProductName" "松手记 HoldToRemind"
 VIAddVersionKey /LANG=0 "FileDescription" "松手记 HoldToRemind 安装程序 Setup"
 VIAddVersionKey /LANG=0 "FileVersion" "${VERSION}"
 VIAddVersionKey /LANG=0 "ProductVersion" "${VERSION}"
-VIAddVersionKey /LANG=0 "LegalCopyright" "MIT License"
+VIAddVersionKey /LANG=0 "LegalCopyright" "Copyright (C) 2026 Ethan, GNU GPL 3.0"
 
 Var Glass   ; 1 while the window of Setup.cs is used, 2 when plain message boxes have to do, 0 for a silent run
 
@@ -190,6 +190,7 @@ Section
     File "/oname=licenses\font-OFL.txt" "${SOURCE}/fonts/OFL.txt"
     File "/oname=licenses\sounds.md" "${SOURCE}/sounds/LICENSES.md"
     File "${SOURCE}/LICENSE"
+    File "${SOURCE}/NOTICE.md"
     File "${BUILD}/${EXE}"
     WriteUninstaller "$INSTDIR\uninstall.exe"
 
@@ -234,6 +235,7 @@ Section Uninstall
     Delete "$INSTDIR\sherpa-onnx-c-api.dll"
     Delete "$INSTDIR\onnxruntime.dll"
     Delete "$INSTDIR\LICENSE"
+    Delete "$INSTDIR\NOTICE.md"
     Delete "$INSTDIR\error.log"
     Delete "$INSTDIR\reminders.txt.tmp"
     RMDir /r "$INSTDIR\licenses"

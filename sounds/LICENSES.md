@@ -1,6 +1,6 @@
 # Sound credits
 
-The sounds in this folder are not covered by the MIT license of the program.
+The sounds in this folder are not covered by the GNU GPL of the program.
 
 - `harp`, `marimba`: arranged for HoldToRemind from recordings in the [Versilian Community Sample Library](https://github.com/sgossner/VCSL), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 - `tap`: from the [Material sound resources](https://material.io/design/sound/sound-resources.html) by Google, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original page is no longer online; the license is given here as stated in the README of [materia-sound-theme](https://github.com/nana-4/materia-sound-theme), which uses the same sounds. Changes: converted to WAV, silence at the beginning cut, volume adjusted, files renamed.

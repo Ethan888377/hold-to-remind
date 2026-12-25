@@ -1,4 +1,7 @@
-﻿using System;
+﻿// Copyright (C) 2026 Ethan
+// SPDX-License-Identifier: GPL-3.0-only
+
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -11,6 +14,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("松手记")]
 [assembly: AssemblyProduct("hold-to-remind")]
+[assembly: AssemblyCopyright("Copyright (C) 2026 Ethan, GNU GPL 3.0")]
 [assembly: AssemblyVersion("2.0.0.0")]
 
 namespace HoldToRemind

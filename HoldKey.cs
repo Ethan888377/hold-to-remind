@@ -1,4 +1,7 @@
-﻿using System;
+﻿// Copyright (C) 2026 Ethan
+// SPDX-License-Identifier: GPL-3.0-only
+
+using System;
 
 namespace HoldToRemind
 {
